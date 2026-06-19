@@ -1,8 +1,8 @@
 # Nightjet Scout
 
-Kleine lokale PoC-Anwendung für NJ/EN-Nachtzugverbindungen. Das Routing kommt aus dem ÖBB/Scotty-HAFAS-Profil, die Verfügbarkeits-/Preissignale kommen aus Nightjet-Endpunkten von `nightjet.com`.
+A small local PoC application for NJ/EN night-train connections. Routing data comes from the ÖBB/Scotty HAFAS profile; availability and price signals come from Nightjet endpoints on `nightjet.com`.
 
-## Start
+## Getting Started
 
 ```bash
 npm install
@@ -10,23 +10,23 @@ npm run server
 npm run dev
 ```
 
-Danach die App im Browser unter dem Vite-Port öffnen. Wenn `5173` belegt ist, weicht Vite automatisch aus, z. B. auf `http://127.0.0.1:5175`.
+Then open the app in your browser at the Vite port. If `5173` is already in use, Vite will automatically fall back to another port, for example `http://127.0.0.1:5175`.
 
-## Konfiguration
+## Configuration
 
-Das Backend nutzt `hafas-client` mit dem ÖBB-Profil. Setze für produktive Nutzung unbedingt einen eigenen Kontakt im User-Agent:
+The backend uses `hafas-client` with the ÖBB profile. For production use, make sure to set your own contact information in the user agent:
 
 ```bash
-SCOTTY_USER_AGENT="https://dein-projekt.example oder mail@example.com" npm run server
+SCOTTY_USER_AGENT="https://your-project.example or mail@example.com" npm run server
 ```
 
-Hinweis: `hafas-client` spricht mobile HAFAS-Endpunkte an, wie sie auch offizielle Apps nutzen. Die Nightjet-Prüfung nutzt nicht dokumentierte Web-Endpunkte der Nightjet-Buchungskomponente. Prüfe vor produktiver oder öffentlicher Nutzung die Erlaubnis bzw. Nutzungsbedingungen und vermeide hohe Abfragefrequenzen.
+Note: `hafas-client` talks to mobile HAFAS endpoints, like the ones used by official apps. The Nightjet check uses undocumented web endpoints of the Nightjet booking component. Before using this in production or in a public application, verify the relevant permissions and terms of use, and avoid high request rates.
 
 ## Nightjet-PoC
 
-Der Endpoint `POST /api/ticket-availability` prüft die erste NJ/EN-Leg einer Scotty-Verbindung gegen Nightjet:
+The `POST /api/ticket-availability` endpoint checks the first NJ/EN leg of a Scotty connection against Nightjet:
 
-- primär via `/nj-booking-ocp/destinations/offers/...`
-- fallbackweise via `/nj-booking-ocp/connection/...` und `/offer/get`
+- primarily via `/nj-booking-ocp/destinations/offers/...`
+- with a fallback via `/nj-booking-ocp/connection/...` and `/offer/get`
 
-Er macht keine Buchung, loggt sich nicht ein und umgeht keine Schutzmechanismen. Wenn Nightjet keine eindeutigen Preis-/Verfügbarkeitssignale liefert, antwortet der Endpoint bewusst mit `unknown`.
+It does not make a booking, does not log in, and does not bypass protection mechanisms. If Nightjet does not return clear price or availability signals, the endpoint deliberately responds with `unknown`.
